@@ -33,6 +33,11 @@
             border-radius: 4px;
         }
 
+        /* 라이트 모드 스크롤바 */
+        body.light-mode ::-webkit-scrollbar-thumb {
+            background: #007bff;
+        }
+
         /* 네비게이션 */
         .navbar {
             position: fixed;
@@ -235,15 +240,6 @@
             box-shadow: 0 20px 40px rgba(0, 123, 255, 0.1);
         }
 
-        body.light-mode .experiment-icon {
-            background: linear-gradient(135deg, #007bff, #0056b3);
-            color: white;
-        }
-
-        body.light-mode .experiment-card h3 {
-            color: #007bff;
-        }
-
         body.light-mode .experiment-card p {
             color: #666;
         }
@@ -258,13 +254,6 @@
 
         body.light-mode .who-content p {
             color: #666;
-        }
-
-        body.light-mode .who-visual {
-            background-image: url('images/popupworld.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
         }
 
         body.light-mode .portfolio {
@@ -330,11 +319,6 @@
             color: #666;
         }
 
-        /* 라이트 모드에서 포트폴리오 호버 타임라인 보더 색상 수정 */
-        body.light-mode .timeline-item {
-            border-bottom: 1px solid rgba(0, 123, 255, 0.1);
-        }
-
         body.light-mode .contact {
             background: #ffffff;
         }
@@ -345,19 +329,6 @@
 
         body.light-mode .contact .section-title::after {
             background: #007bff;
-        }
-
-        body.light-mode .contact-item {
-            background: rgba(0, 123, 255, 0.05);
-            border: 1px solid rgba(0, 123, 255, 0.1);
-        }
-
-        body.light-mode .contact-item h4 {
-            color: #007bff;
-        }
-
-        body.light-mode .contact-item p {
-            color: #666;
         }
 
         body.light-mode .footer {
@@ -410,10 +381,10 @@
         /* 라이트 모드 히어로 배경 */
         body.light-mode .hero {
             background-image: url('images/hero-bg-light.jpg');
-            background-size: cover; /* 추가 */
-            background-position: center; /* 추가 */
-            background-repeat: no-repeat; /* 추가 - 핵심! */
-            background-attachment: fixed; /* 선택사항 */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
         body.light-mode .hero::before {
@@ -421,14 +392,14 @@
         }
 
         .hero-content {
-    max-width: 1000px;
-    z-index: 2;
-    position: relative;
-    display: flex;
-    flex-direction: column; /* 세로 배치 */
-    align-items: center; /* 가로 중앙 정렬 */
-    gap: 20px; /* 요소 간 간격 */
-}
+            max-width: 1000px;
+            z-index: 2;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
 
         .hero-subtitle {
             font-size: 1.2rem;
@@ -436,7 +407,6 @@
             margin-bottom: 20px;
             opacity: 0;
             animation: fadeInUp 1s ease 0.3s forwards;
-            /* 다크모드: 검은색 드랍섀도/아우터글로우 효과 */
             text-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 
                          0 0 40px rgba(0, 0, 0, 0.6),
                          0 4px 8px rgba(0, 0, 0, 0.3);
@@ -450,7 +420,6 @@
             line-height: 1.1;
             opacity: 0;
             animation: fadeInUp 1s ease 0.6s forwards;
-            /* 다크모드: 검은색 드랍섀도/아우터글로우 효과 */
             text-shadow: 0 0 30px rgba(0, 0, 0, 0.9), 
                          0 0 60px rgba(0, 0, 0, 0.7),
                          0 6px 12px rgba(0, 0, 0, 0.4);
@@ -463,7 +432,6 @@
             margin-bottom: 50px;
             opacity: 0;
             animation: fadeInUp 1s ease 0.9s forwards;
-            /* 다크모드: 검은색 드랍섀도/아우터글로우 효과 */
             text-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 
                          0 0 50px rgba(0, 0, 0, 0.6),
                          0 5px 10px rgba(0, 0, 0, 0.3);
@@ -555,7 +523,6 @@
             z-index: 2;
         }
 
-        /* 브랜드 실험 섹션 그라데이션 - 자연스럽게 개선 */
         .brand-experiment::before {
             content: '';
             position: absolute;
@@ -618,11 +585,10 @@
         .experiment-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            margin: 60px 50px 0 50px;
+            gap: 60px;
+            margin: 60px auto 0 auto;
             max-width: calc(1400px - 100px);
-            margin-left: auto;
-            margin-right: auto;
+            padding: 0 50px;
         }
 
         .experiment-card {
@@ -640,18 +606,6 @@
             box-shadow: 0 20px 40px rgba(255, 215, 0, 0.1);
         }
 
-        .experiment-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            border-radius: 50%;
-            margin: 0 auto 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
         .experiment-card h3 {
             font-size: 1.5rem;
             color: #FFD700;
@@ -660,6 +614,7 @@
 
         .experiment-card p {
             color: #CCCCCC;
+            margin-top: 20px;
         }
 
         /* Who We Are 섹션 */
@@ -667,16 +622,31 @@
             padding-top: 150px;
             padding-bottom: 120px;
             background: #0A0A0A;
+            background-image: url('images/popupworld.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        .who-we-are-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
         }
 
         .who-we-are {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-            max-width: 1400px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 0 50px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
         }
 
         .who-content h2 {
@@ -692,16 +662,6 @@
             line-height: 1.8;
         }
 
-        .who-visual {
-            background-image: url('images/popupworld.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            height: 400px;
-            border-radius: 20px;
-            position: relative;
-        }
-
         /* 포트폴리오 섹션 */
         .portfolio {
             background: #000;
@@ -715,11 +675,67 @@
             background: #333;
         }
 
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .portfolio-title {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .portfolio-desc {
+            font-size: 1.2rem;
+            color: #CCCCCC;
+        }
+
+        body.light-mode .portfolio-title {
+            color: #007bff;
+        }
+
+        body.light-mode .portfolio-desc {
+            color: #666;
+        }
+
+        /* 포트폴리오 아이템 타이틀 (박스 외부) */
+        .portfolio-item-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .portfolio-item-title h3 {
+            font-size: 2rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-item-title .subtitle {
+            color: #CCCCCC;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        body.light-mode .portfolio-item-title h3 {
+            color: #007bff;
+        }
+
+        body.light-mode .portfolio-item-title .subtitle {
+            color: #666;
+        }
+
         .portfolio-items {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-            gap: 60px;
+            display: block;
             margin-top: 60px;
+        }
+
+        .portfolio-items > .portfolio-item {
+            margin-bottom: 80px;
+        }
+
+        .portfolio-items > .portfolio-item:last-child {
+            margin-bottom: 0;
         }
 
         .portfolio-item {
@@ -738,23 +754,27 @@
             box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
         }
 
-        /* 하리보 카드 독립적 호버 효과 */
-        .haribo-card .portfolio-timeline {
-            margin-top: 30px;
+        /* 포트폴리오 헤더 (박스 외부 타이틀용) - 삭제된 스타일 */
+        /* .portfolio-item-header 관련 스타일들은 더 이상 사용되지 않음 */
+
+        /* 호버링 박스 스타일 */
+        .portfolio-timeline {
+            margin-top: 20px;
+            padding: 0 40px 30px 40px;
             opacity: 0;
             max-height: 0;
             overflow: hidden;
             transition: all 0.5s ease;
-            transform: translateY(20px);
+            transform: translateY(-20px);
         }
 
-        .haribo-card:hover .portfolio-timeline {
+        .portfolio-item:hover .portfolio-timeline {
             opacity: 1;
             max-height: 500px;
             transform: translateY(0);
         }
 
-        .haribo-card .timeline-item {
+        .timeline-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -765,98 +785,60 @@
             transition: all 0.3s ease;
         }
 
-        .haribo-card:hover .timeline-item {
+        .portfolio-item:hover .timeline-item {
             opacity: 1;
             transform: translateX(0);
         }
 
-        /* 하리보 타임라인 순차적 딜레이 */
-        .haribo-card:hover .timeline-item:nth-child(1) {
+        /* 타임라인 순차적 딜레이 */
+        .portfolio-item:hover .timeline-item:nth-child(1) {
             transition-delay: 0.1s;
         }
 
-        .haribo-card:hover .timeline-item:nth-child(2) {
+        .portfolio-item:hover .timeline-item:nth-child(2) {
             transition-delay: 0.2s;
         }
 
-        .haribo-card:hover .timeline-item:nth-child(3) {
+        .portfolio-item:hover .timeline-item:nth-child(3) {
             transition-delay: 0.3s;
         }
 
-        .haribo-card:hover .timeline-item:nth-child(4) {
+        .portfolio-item:hover .timeline-item:nth-child(4) {
             transition-delay: 0.4s;
         }
 
-        .haribo-card:hover .timeline-item:nth-child(5) {
+        .portfolio-item:hover .timeline-item:nth-child(5) {
             transition-delay: 0.5s;
         }
 
-        .haribo-card:hover .timeline-item:nth-child(6) {
+        .portfolio-item:hover .timeline-item:nth-child(6) {
             transition-delay: 0.6s;
         }
 
-        /* XXIO 카드 독립적 호버 효과 */
-        .xxio-card .portfolio-timeline {
-            margin-top: 30px;
-            opacity: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.5s ease;
-            transform: translateY(20px);
-        }
-
-        .xxio-card:hover .portfolio-timeline {
-            opacity: 1;
-            max-height: 500px;
-            transform: translateY(0);
-        }
-
-        .xxio-card .timeline-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: all 0.3s ease;
-        }
-
-        .xxio-card:hover .timeline-item {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        /* XXIO 타임라인 순차적 딜레이 */
-        .xxio-card:hover .timeline-item:nth-child(1) {
-            transition-delay: 0.1s;
-        }
-
-        .xxio-card:hover .timeline-item:nth-child(2) {
-            transition-delay: 0.2s;
-        }
-
-        .xxio-card:hover .timeline-item:nth-child(3) {
-            transition-delay: 0.3s;
-        }
-
-        /* 이미지 슬라이더 컨테이너 */
+        /* 이미지 슬라이더 컨테이너 - 16:9 비율 */
         .portfolio-image-container {
             position: relative;
-            height: 300px;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 비율 */
             overflow: hidden;
             cursor: pointer;
+            background: #333;
+            border-radius: 15px;
         }
 
         .portfolio-image-slider {
-            display: flex;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
             height: 100%;
-            transition: transform 0.8s ease-in-out;
+            display: flex;
+            transition: transform 0.5s ease-in-out;
         }
 
         .portfolio-image {
             min-width: 100%;
-            height: 300px;
+            height: 100%;
             background: linear-gradient(135deg, #333, #555);
             display: flex;
             align-items: center;
@@ -907,6 +889,16 @@
             color: white;
         }
 
+        body.light-mode .slider-nav {
+            color: #007bff;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        body.light-mode .slider-nav:hover {
+            color: white;
+            background: #007bff;
+        }
+
         .slider-nav.prev {
             left: 10px;
         }
@@ -944,20 +936,8 @@
             transform: scale(1.2);
         }
 
-        .portfolio-content {
-            padding: 40px;
-        }
-
-        .portfolio-item h3 {
-            font-size: 2rem;
-            color: #FFD700;
-            margin-bottom: 15px;
-        }
-
-        .portfolio-item .subtitle {
-            color: #CCCCCC;
-            margin-bottom: 20px;
-            font-size: 1.1rem;
+        body.light-mode .indicator.active {
+            background: #007bff;
         }
 
         .timeline-year {
@@ -969,25 +949,18 @@
             color: #CCCCCC;
         }
 
-        /* 연락처 섹션 */
-        .contact {
+        /* Next Popup Studio 섹션 */
+        .section.contact {
             text-align: center;
             background: #000;
         }
 
-        .contact .section-title {
+        .section.contact .section-title {
             color: white;
         }
 
-        .contact .section-title::after {
+        .section.contact .section-title::after {
             background: #333;
-        }
-
-        .contact-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-top: 60px;
         }
 
         /* Connect 섹션 배경 이미지 */
@@ -1021,23 +994,6 @@
 
         body.light-mode #connect::before {
             background: rgba(255, 255, 255, 0.8);
-        }
-
-        .contact-item {
-            background: rgba(255, 215, 0, 0.1);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-        }
-
-        .contact-item h4 {
-            color: #FFD700;
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-
-        .contact-item p {
-            color: #CCCCCC;
         }
 
         /* 푸터 */
@@ -1155,22 +1111,34 @@
             }
 
             .who-we-are {
-                grid-template-columns: 1fr;
-                gap: 40px;
                 padding: 0 20px;
             }
 
             .portfolio-items {
-                grid-template-columns: 1fr;
-                gap: 40px;
+                display: block;
+            }
+
+            .portfolio-items > .portfolio-item {
+                margin-bottom: 80px;
             }
 
             .portfolio-item {
                 min-width: auto;
             }
 
+            .portfolio-item-title {
+                margin-bottom: 30px;
+            }
+
+            .portfolio-image-container {
+                padding-bottom: 56.25%; /* 16:9 비율 유지 */
+            }
+
             .experiment-grid {
                 grid-template-columns: 1fr;
+                gap: 40px;
+                margin: 60px auto 0 auto;
+                padding: 0 20px;
             }
 
             .brand-experiment {
@@ -1207,6 +1175,22 @@
             .who-we-are-section {
                 padding-top: 80px;
             }
+
+            .portfolio-items > .portfolio-item {
+                margin-bottom: 60px;
+            }
+
+            .portfolio-item-title {
+                margin-bottom: 20px;
+            }
+
+            .portfolio-item-title h3 {
+                font-size: 1.5rem;
+            }
+
+            .portfolio-item-title .subtitle {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
@@ -1220,7 +1204,6 @@
                 <li><a href="#about">Who We Are</a></li>
                 <li><a href="#portfolio">Portfolio</a></li>
                 <li><a href="#next-studio">Next Popup Studio</a></li>
-                <li><a href="#live-signal">Live Popup Signal</a></li>
                 <li><a href="#open-popup">Open the Popup</a></li>
                 <li><a href="#connect">Connect</a></li>
             </ul>
@@ -1254,17 +1237,14 @@
         
         <div class="experiment-grid">
             <div class="experiment-card fade-in">
-                <div class="experiment-icon">🎯</div>
                 <h3>브랜드 인지도 확보</h3>
                 <p>제품/서비스에 대한 초기 고객 반응 검증을 통해 브랜드 가치를 확립합니다</p>
             </div>
             <div class="experiment-card fade-in">
-                <div class="experiment-icon">📊</div>
                 <h3>시장성 테스트</h3>
                 <p>고객 접점 확대와 실매장 오픈 전 시장성 테스트를 진행합니다</p>
             </div>
             <div class="experiment-card fade-in">
-                <div class="experiment-icon">💰</div>
                 <h3>매출 검증</h3>
                 <p>매출 지속 가능성에 대한 사전 검증으로 리스크를 최소화합니다</p>
             </div>
@@ -1280,20 +1260,26 @@
                 <p>행동유발에서 시작된 이 철학은, 이제 Popupworld로 진화했습니다.</p>
                 <p>브랜드, 사용자, 공간, 데이터를 유기적으로 연결해 진짜 반응을 이끌어냅니다.</p>
             </div>
-            <div class="who-visual">
-            </div>
         </div>
     </section>
 
     <!-- 포트폴리오 섹션 -->
     <section class="section portfolio" id="portfolio">
         <h2 class="section-title">Portfolio</h2>
-        <p class="portfolio-subtitle" style="text-align: center; font-size: 1.5rem; margin-bottom: 20px;">행동유발</p>
-        <p class="portfolio-description" style="text-align: center; font-size: 1.2rem; margin-bottom: 60px;">검증된 실험의 기록들</p>
+        <div class="portfolio-header">
+            <div class="portfolio-title">행동유발</div>
+            <div class="portfolio-desc">검증된 실험의 기록들</div>
+        </div>
         
         <div class="portfolio-items">
-            <div class="portfolio-item haribo-card fade-in">
-                <div class="portfolio-image-container" onclick="startAutoSlide('haribo')">
+            <!-- Haribo in Korea 타이틀 (박스 외부) -->
+            <div class="portfolio-item-title fade-in">
+                <h3>Haribo in Korea</h3>
+                <p class="subtitle">하리보 팝업스토어의 성장 공식<br>브랜드 성장에서 매출까지, 완성하다</p>
+            </div>
+            
+            <div class="portfolio-item fade-in">
+                <div class="portfolio-image-container">
                     <div class="portfolio-image-slider" id="hariboSlider">
                         <div class="portfolio-image" style="background-image: url('images/haribo/haribo-2018.jpg')">
                             <div class="image-overlay">Haribo 팝업스토어 2018</div>
@@ -1314,53 +1300,54 @@
                             <div class="image-overlay">Haribo 팝업스토어 2024</div>
                         </div>
                     </div>
-                    <button class="slider-nav prev" onclick="event.stopPropagation(); changeSlide('haribo', -1)">‹</button>
-                    <button class="slider-nav next" onclick="event.stopPropagation(); changeSlide('haribo', 1)">›</button>
+                    <button class="slider-nav prev" onclick="changeSlide('haribo', -1)">‹</button>
+                    <button class="slider-nav next" onclick="changeSlide('haribo', 1)">›</button>
                     <div class="slider-indicators">
-                        <span class="indicator active" onclick="event.stopPropagation(); goToSlide('haribo', 0)"></span>
-                        <span class="indicator" onclick="event.stopPropagation(); goToSlide('haribo', 1)"></span>
-                        <span class="indicator" onclick="event.stopPropagation(); goToSlide('haribo', 2)"></span>
-                        <span class="indicator" onclick="event.stopPropagation(); goToSlide('haribo', 3)"></span>
-                        <span class="indicator" onclick="event.stopPropagation(); goToSlide('haribo', 4)"></span>
-                        <span class="indicator" onclick="event.stopPropagation(); goToSlide('haribo', 5)"></span>
+                        <span class="indicator active" onclick="goToSlide('haribo', 0)"></span>
+                        <span class="indicator" onclick="goToSlide('haribo', 1)"></span>
+                        <span class="indicator" onclick="goToSlide('haribo', 2)"></span>
+                        <span class="indicator" onclick="goToSlide('haribo', 3)"></span>
+                        <span class="indicator" onclick="goToSlide('haribo', 4)"></span>
+                        <span class="indicator" onclick="goToSlide('haribo', 5)"></span>
                     </div>
                 </div>
-                <div class="portfolio-content">
-                    <h3>Haribo in Korea</h3>
-                    <p class="subtitle">하리보 팝업스토어의 성장 공식</p>
-                    <p>브랜드 성장에서 매출까지, 완성하다</p>
-                    
-                    <div class="portfolio-timeline">
-                        <div class="timeline-item">
-                            <span class="timeline-year">2018</span>
-                            <span class="timeline-event">HARIBO's first launch at Starfield</span>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2019</span>
-                            <span class="timeline-event">The second time at Sebitseom</span>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2020</span>
-                            <span class="timeline-event">The third time at DDP</span>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2021</span>
-                            <span class="timeline-event">The fourth time at Lotte Outlet</span>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2023</span>
-                            <span class="timeline-event">The sixth time at Shinsegae Playground</span>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2024</span>
-                            <span class="timeline-event">The seventh time at Lotte Premium Outlet</span>
-                        </div>
+                
+                <div class="portfolio-timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2018</span>
+                        <span class="timeline-event">HARIBO's first launch at Starfield</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2019</span>
+                        <span class="timeline-event">The second time at Sebitseom</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2020</span>
+                        <span class="timeline-event">The third time at DDP</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2021</span>
+                        <span class="timeline-event">The fourth time at Lotte Outlet</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2023</span>
+                        <span class="timeline-event">The sixth time at Shinsegae Playground</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2024</span>
+                        <span class="timeline-event">The seventh time at Lotte Premium Outlet</span>
                     </div>
                 </div>
             </div>
 
-            <div class="portfolio-item xxio-card fade-in">
-                <div class="portfolio-image-container" onclick="startAutoSlide('xxio')">
+            <!-- XXIO in Korea 타이틀 (박스 외부) -->
+            <div class="portfolio-item-title fade-in">
+                <h3>XXIO in Korea</h3>
+                <p class="subtitle">프리미엄 퍼포먼스는 팝업에서<br>그리고 매출 퍼포먼스까지</p>
+            </div>
+            
+            <div class="portfolio-item fade-in">
+                <div class="portfolio-image-container">
                     <div class="portfolio-image-slider" id="xxioSlider">
                         <div class="portfolio-image" style="background-image: url('images/xxio/xxio-2022.jpg')">
                             <div class="image-overlay">XXIO 팝업스토어 2022</div>
@@ -1372,32 +1359,27 @@
                             <div class="image-overlay">XXIO 팝업스토어 2024</div>
                         </div>
                     </div>
-                    <button class="slider-nav prev" onclick="event.stopPropagation(); changeSlide('xxio', -1)">‹</button>
-                    <button class="slider-nav next" onclick="event.stopPropagation(); changeSlide('xxio', 1)">›</button>
+                    <button class="slider-nav prev" onclick="changeSlide('xxio', -1)">‹</button>
+                    <button class="slider-nav next" onclick="changeSlide('xxio', 1)">›</button>
                     <div class="slider-indicators">
-                        <span class="indicator active" onclick="event.stopPropagation(); goToSlide('xxio', 0)"></span>
-                        <span class="indicator" onclick="event.stopPropagation(); goToSlide('xxio', 1)"></span>
-                        <span class="indicator" onclick="event.stopPropagation(); goToSlide('xxio', 2)"></span>
+                        <span class="indicator active" onclick="goToSlide('xxio', 0)"></span>
+                        <span class="indicator" onclick="goToSlide('xxio', 1)"></span>
+                        <span class="indicator" onclick="goToSlide('xxio', 2)"></span>
                     </div>
                 </div>
-                <div class="portfolio-content">
-                    <h3>XXIO in Korea</h3>
-                    <p class="subtitle">프리미엄 퍼포먼스는 팝업에서</p>
-                    <p>그리고 매출 퍼포먼스까지</p>
-                    
-                    <div class="portfolio-timeline">
-                        <div class="timeline-item">
-                            <span class="timeline-year">2022</span>
-                            <span class="timeline-event">The first time at The Stage, Shinsegae Gangnam</span>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2023</span>
-                            <span class="timeline-event">The second time at Shinsegae Daegu Luxury Hall</span>
-                        </div>
-                        <div class="timeline-item">
-                            <span class="timeline-year">2024</span>
-                            <span class="timeline-event">The third time at The Stage, Shinsegae Gangnam</span>
-                        </div>
+                
+                <div class="portfolio-timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2022</span>
+                        <span class="timeline-event">The first time at The Stage, Shinsegae Gangnam</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2023</span>
+                        <span class="timeline-event">The second time at Shinsegae Daegu Luxury Hall</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2024</span>
+                        <span class="timeline-event">The third time at The Stage, Shinsegae Gangnam</span>
                     </div>
                 </div>
             </div>
@@ -1407,14 +1389,6 @@
     <!-- Next Popup Studio 섹션 -->
     <section class="section contact" id="next-studio">
         <h2 class="section-title">Next Popup Studio</h2>
-        <p style="font-size: 1.2rem; color: #CCCCCC; margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
-            Coming Soon...
-        </p>
-    </section>
-
-    <!-- Live Popup Signal 섹션 -->
-    <section class="section contact" id="live-signal">
-        <h2 class="section-title">Live Popup Signal</h2>
         <p style="font-size: 1.2rem; color: #CCCCCC; margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
             Coming Soon...
         </p>
@@ -1434,21 +1408,6 @@
         <p style="font-size: 1.2rem; color: #CCCCCC; margin-bottom: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
             Be the first to join — and get something special!
         </p>
-        
-        <div class="contact-info">
-            <div class="contact-item fade-in">
-                <h4>프로젝트 문의</h4>
-                <p>새로운 팝업스토어 프로젝트를<br>함께 시작해보세요</p>
-            </div>
-            <div class="contact-item fade-in">
-                <h4>파트너십</h4>
-                <p>브랜드 성장을 위한<br>전략적 파트너가 되어드립니다</p>
-            </div>
-            <div class="contact-item fade-in">
-                <h4>컨설팅</h4>
-                <p>데이터 기반의 팝업스토어<br>전략을 제공합니다</p>
-            </div>
-        </div>
     </section>
 
     <!-- 푸터 -->
@@ -1477,35 +1436,17 @@
     </footer>
 
     <script>
-        // 슬라이더 상태 관리 - 단순화된 버전
+        // 슬라이더 상태 관리
         const sliderStates = {
             haribo: { 
                 currentSlide: 0, 
-                totalSlides: 6, 
-                autoInterval: null
+                totalSlides: 6
             },
             xxio: { 
                 currentSlide: 0, 
-                totalSlides: 3, 
-                autoInterval: null
+                totalSlides: 3
             }
         };
-
-        // 클릭 시 자동 슬라이드 시작 (토글 기능 제거)
-        function startAutoSlide(slider) {
-            const state = sliderStates[slider];
-            
-            // 이미 실행 중이면 중단하고 재시작
-            if (state.autoInterval) {
-                clearInterval(state.autoInterval);
-            }
-            
-            // 1.5초마다 순차적으로 다음 슬라이드로 이동
-            state.autoInterval = setInterval(() => {
-                state.currentSlide = (state.currentSlide + 1) % state.totalSlides;
-                updateSlider(slider);
-            }, 1500);
-        }
 
         // 슬라이드 변경 함수 (화살표 버튼용)
         function changeSlide(slider, direction) {
